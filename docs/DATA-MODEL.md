@@ -67,11 +67,13 @@
 **这是移动端最隐蔽的坑。** 这里刻意不使用 `Intl`/IANA 时区名，只用整数偏移，
 原因见 [`../packages/schedule/src/timezone.ts`](../packages/schedule/src/timezone.ts) 顶部。
 
-三条结论支撑这个选择：
+三条结论支撑这个选择（core 0.15.4 起 66 款）：
 
-1. 28 款游戏只用到 **3 个时区**；
-2. 三者**全部是固定偏移、无夏令时**（国服 `+480`、日服 `+540`、国际服/UTC `0`）；
+1. 只用到 **5 个时区**：`Asia/Shanghai`、`Asia/Taipei`（+480）、`Asia/Tokyo`、`Asia/Seoul`（+540）、`UTC`；
+2. 五个**全部是固定偏移、无夏令时**；
 3. 因此纯整数运算与 `Intl` 逐毫秒等价。
+
+> 2026-10-20 时是 28 款 / 3 个时区；上游扩到 66 款后新增了台北与首尔。
 
 ### 逐款时区表
 
@@ -81,35 +83,76 @@
 | `hsr` | 崩坏：星穹铁道 | UTC+8 | 480 |
 | `zzz` | 绝区零 | UTC+8 | 480 |
 | `bh3` | 崩坏3 | UTC+8 | 480 |
+| `bh2` | 崩坏学园2 | UTC+8 | 480 |
+| `wd` | 未定事件簿 | UTC+8 | 480 |
+| `hna` | 崩坏：因缘精灵 | UTC+8 | 480 |
+| `planet` | 星布谷地 | UTC+8 | 480 |
 | `wuwa` | 鸣潮 | UTC+8 | 480 |
-| `arknights` | 明日方舟 | UTC+8 | 480 |
-| `endfield` | 明日方舟：终末地 | UTC+8 | 480 |
-| `ba-cn` | 蔚蓝档案·国服 | UTC+8 | 480 |
-| `ba-global` | 蔚蓝档案·国际服 | UTC | 0 |
-| `ba-jp` | 蔚蓝档案·日服 | UTC+9 | 540 |
+| `zspms` | 战双帕弥什 | UTC+8 | 480 |
+| `bnb` | 不完全燃烧 | UTC+8 | 480 |
+| `uma-jp` | 赛马娘·日服 | UTC+9 | 540 |
+| `uma-global` | 赛马娘·国际服 | UTC | 0 |
+| `uma-tw` | 赛马娘·繁中服 | UTC+8 | 480 |
+| `uma-kr` | 赛马娘·韩服 | UTC+9 | 540 |
+| `pcr-jp` | 公主连结Re:Dive·日服 | UTC+9 | 540 |
+| `pcr-tw` | 公主连结Re:Dive·繁中服 | UTC+8 | 480 |
+| `gbf` | 碧蓝幻想·日服 | UTC+9 | 540 |
+| `uma-cn` | 闪耀！优俊少女 | UTC+8 | 480 |
 | `bandori` | BanG Dream！少女乐团派对·国服 | UTC+8 | 480 |
 | `ournotes` | BanG Dream！OurNotes·日服 | UTC+9 | 540 |
 | `ournotes-global` | BanG Dream！OurNotes·国际服 | UTC+8 | 480 |
-| `wuhuamixin` | 物华弥新 | UTC+8 | 480 |
-| `zspms` | 战双帕弥什 | UTC+8 | 480 |
-| `czn` | 卡厄斯梦境 | UTC+8 | 480 |
-| `kedr` | 雪松 | UTC+8 | 480 |
-| `ddlezj` | 嘟嘟脸恶作剧 | UTC+9 | 540 |
-| `uma-cn` | 闪耀！优俊少女 | UTC+8 | 480 |
-| `uma-jp` | 赛马娘·日服 | UTC+9 | 540 |
-| `uma-global` | 赛马娘·国际服 | UTC | 0 |
+| `yslz` | 以闪亮之名 | UTC+8 | 480 |
+| `wxnn` | 无限暖暖 | UTC+8 | 480 |
+| `nikki4` | 闪耀暖暖 | UTC+8 | 480 |
 | `p5x` | 女神异闻录：夜幕魅影 | UTC+8 | 480 |
 | `nte` | 异环 | UTC+8 | 480 |
-| `gf2` | 少女前线2：追放 | UTC+8 | 480 |
-| `fgo` | Fate/Grand Order | UTC+8 | 480 |
+| `tof` | 幻塔 | UTC+8 | 480 |
+| `hlr` | 时空中的绘旅人 | UTC+8 | 480 |
+| `yys` | 阴阳师 | UTC+8 | 480 |
+| `gakumas` | 学园偶像大师·日服 | UTC+9 | 540 |
+| `shinycolors` | 偶像大师 闪耀色彩·日服 | UTC+9 | 540 |
+| `millisita` | 偶像大师 百万现场 剧场时光·日服 | UTC+9 | 540 |
+| `deresute` | 偶像大师 灰姑娘女孩 星光舞台·日服 | UTC+9 | 540 |
+| `shanison` | 偶像大师 闪耀色彩 Song for Prism·日服 | UTC+9 | 540 |
 | `pjsk` | 初音未来：缤纷舞台·国服 | UTC+8 | 480 |
+| `pjsk-tc` | 初音未来：缤纷舞台·繁中服 | UTC+8 | 480 |
+| `pjsk-kr` | 初音未来：缤纷舞台·韩服 | UTC+9 | 540 |
+| `ba-cn` | 蔚蓝档案·国服 | UTC+8 | 480 |
+| `ba-global` | 蔚蓝档案·国际服 | UTC | 0 |
+| `ba-jp` | 蔚蓝档案·日服 | UTC+9 | 540 |
+| `arknights` | 明日方舟 | UTC+8 | 480 |
+| `endfield` | 明日方舟：终末地 | UTC+8 | 480 |
+| `fgo` | Fate/Grand Order | UTC+8 | 480 |
+| `fgo-jp` | Fate/Grand Order·日服 | UTC+9 | 540 |
+| `promilia` | 蓝色星原：旅谣 | UTC+8 | 480 |
+| `promilia-global` | 蓝色星原：旅谣 · 国际服 | UTC+8 | 480 |
+| `hl` | 碧蓝航线 | UTC+8 | 480 |
+| `hl-jp` | 碧蓝航线·日服 | UTC+9 | 540 |
+| `crashfever` | 粉碎狂热·日服 | UTC+9 | 540 |
+| `gwdz` | 怪物弹珠·日服 | UTC+8 | 480 |
+| `kancolle` | 舰队Collection·日服 | UTC+9 | 540 |
+| `czn` | 卡厄斯梦境 | UTC+8 | 480 |
+| `wuhuamixin` | 物华弥新 | UTC+8 | 480 |
+| `kedr` | 雪松 | UTC+8 | 480 |
+| `bjhl` | 白荆回廊 | UTC+8 | 480 |
+| `wqmt` | 无期迷途 | UTC+8 | 480 |
+| `pengpeng` | 夜幕之下 | UTC+8 | 480 |
+| `cytq` | 炽焰天穹 | UTC+8 | 480 |
+| `browndust2` | 棕色尘埃2·国际服 | UTC+9 | 540 |
+| `reso` | 雷索纳斯 | UTC+8 | 480 |
 | `stellasora` | 星塔旅人 | UTC+8 | 480 |
+| `gf2` | 少女前线2：追放 | UTC+8 | 480 |
 | `r1999` | 重返未来：1999 | UTC+8 | 480 |
+| `gachaparty` | 盲盒派对 | UTC+8 | 480 |
+| `ddlezj` | 嘟嘟脸恶作剧 | UTC+8 | 480 |
 
-> **`ournotes-global` 需要复核**：上游注释写明"国际服含港澳台，源站未标时区，
-> tz 按任务书指定"，属**指定值而非实测值**。其余各款都有交叉验证。
+> 时区表由 `packages/schedule/src/timezone.ts` 的 `GAME_TZ` 生成（66 款，来源：core 0.15.4 的 `SOURCES[].tz`）。
+> 上游用 IANA 名，这里换算为固定分钟偏移。**`ddlezj` 的默认源已变更，时区从 UTC+9 改为 UTC+8。**
 >
-> `ddlezj` 在上游写的是固定偏移 `+540`，等价于 UTC+9。
+> **契约缺口**：`listGames()` **仍不返回 `tz`**。本仓库因此维护上表；
+> `packages/core-bridge/test/tz-drift.test.ts` 直接拿上游 `SOURCES` 与 `GAME_TZ` 逐项比对，
+> 上游新增游戏或改源站时漏配会立即挂门禁（不会静默按 UTC+8 算错）。
+> `packages/schedule/test/roundtrip.test.ts` 另断言历史快照里每款游戏都有显式时区。
 
 **契约缺口（需要上游补）**：`listGames()` **不返回 `tz`**。
 本仓库因此维护了上表；`roundtrip.test.ts` 会断言快照里出现的每款游戏都有显式时区，
@@ -149,17 +192,35 @@
 - 中文日期 + 版本用语：`2026年10月13日 版本更新后~2026年11月3日 08:59`
 - 只有日期：`10-13 ~ 11-03`（→ `day` 精度）
 
-## 实测数字（2026-10-20 快照）
+## 实测数字
+
+### 当前快照（2026-12-20，core 0.15.4）
+
+| 指标 | 数值 |
+|---|---|
+| 游戏数 | 66（默认可见 54，默认隐藏 12） |
+| 有数据 | 50 款 |
+| 有日期的侧 | 88 |
+| 主事件 | 88 |
+| 明细展开事件 | 127 |
+| 事件总数 | **215** |
+| 往返自检 | **88/88 逐字符一致** |
+| 全量刷新耗时（Node） | 21–46 秒（随网络波动） |
+
+### 历史基线（2026-10-20，core 0.12.5）
 
 | 指标 | 数值 |
 |---|---|
 | 游戏数 | 28 |
 | 有日期的侧 | 43 / 56 |
 | 主事件 | 43 |
-| 明细展开事件 | 96–102（随当期数据而变） |
+| 明细展开事件 | 96–102 |
 | 事件总数 | 139–145 |
 | 往返自检 | **43/43 逐字符一致** |
 | 全量刷新耗时（Node） | 2.5 秒 |
+
+> `fixtures/sample-result.json` 保留为这份历史基线；
+> 当前线上数据是 `apps/preview/data/latest.json`，由 `current-snapshot.test.ts` 覆盖。
 
 ## 两个上游契约缺口
 

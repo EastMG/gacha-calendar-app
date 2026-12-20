@@ -29,6 +29,8 @@ const DEFAULT_OUT = resolve(ROOT, "apps/preview/data/latest.json");
 
 /** 抓取成功的最低款数 —— 低于它认为"这轮是全局故障"，不覆盖已有数据 */
 const MIN_OK = 20;
+/** 也要达到总款数的一半：上游把游戏从 28 扩到 66 后，绝对阈值 20 太松了 */
+const MIN_OK_RATIO = 0.5;
 
 function outPathFromArgv() {
   const index = process.argv.indexOf("--out");
@@ -57,11 +59,15 @@ async function main() {
 
   console.log(`  游戏 ${records.length} 款 · 有数据 ${okCount} 款 · 有失败 ${failCount} 款 · 耗时 ${seconds}s`);
 
-  if (okCount < MIN_OK) {
-    console.warn(
-      `\n  ⚠️ 只有 ${okCount} 款抓到数据（低于阈值 ${MIN_OK}），判断为网络/上游整体故障。\n` +
-        `     不覆盖已有快照，退出码 0（避免 CI 因上游抖动而失败）。`
+  const required = Math.max(MIN_OK, Math.ceil(records.length * MIN_OK_RATIO));
+  if (okCount < required) {
+    console.error(
+      `\n  ✗ 只有 ${okCount} 款抓到数据（低于阈值 ${required}），判断为网络/上游整体故障。\n` +
+        `    不覆盖已有快照，并以**非零退出码**结束 —— 让 CI 红掉。\n` +
+        `    2026-10-20 → 12-20 的教训：以前这里 exit 0，结果部署一直"成功"、数据 60 天没变，\n` +
+        `    没人发现。宁可见红，不要静默发布旧数据。`
     );
+    process.exitCode = 1;
     return;
   }
 

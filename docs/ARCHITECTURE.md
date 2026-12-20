@@ -2,7 +2,7 @@
 
 ## 设计要求
 
-1. **不复制抓取逻辑。** 28 款游戏的来源注册表与解析器都在上游 `gacha-calendar-core`，
+1. **不复制抓取逻辑。** 66 款游戏的来源注册表与解析器都在上游 `gacha-calendar-core`（0.15.4），
    本仓库只做适配与派生。
 2. **不锁定 UI 框架。** 三端壳（RN / Capacitor / 原生 WebView / 鸿蒙 ArkTS）尚未选型
    （见 [`PLATFORM-DECISION.md`](PLATFORM-DECISION.md)），因此凡是长期资产都不能依赖框架。
@@ -47,7 +47,7 @@ createAppEngine({
 
 ```
 core.refresh()
-   ↓  Result JSON（28 款，字段全是"给人看的字符串"）
+   ↓  Result JSON（66 款，字段全是"给人看的字符串"）
 toEvents(result, metas, nowMs)
    ↓  ScheduleEvent[]（绝对时刻 + 精度 + 时区 + 失败态）
    ├─ bucket()        → 即将结束 / 进行中 / 即将开启

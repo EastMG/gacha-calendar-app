@@ -35,45 +35,85 @@ export const DEFAULT_TZ: TzMinutes = TZ_CN;
 /**
  * 逐款游戏的源站时区。
  *
- * 来源：`dsh-gacha-calendar` 的 `src/client/30-game-*.js` 里各 `registerSource({ tz })`，
- * 以及迁移简报 §5 的逐款实测表。**上游新增游戏时必须同步补这里**，
- * `test/tz-coverage.test.ts` 会在漏配时报错。
+ * 来源：上游 `gacha-calendar-core` 0.15.4 的 `SOURCES[].tz`（经 `engine.__test.SOURCES` 读出）。
+ * 上游把它映射成 IANA 名，这里换算成固定分钟偏移（只用到 5 个时区，均无夏令时：
+ * Asia/Shanghai +480、Asia/Taipei +480、Asia/Tokyo +540、Asia/Seoul +540、UTC +0）。
+ *
+ * **上游新增游戏时必须同步补这里** —— `packages/core-bridge/test/tz-drift.test.ts`
+ * 会直接比对上游 SOURCES，漏配即挂门禁。
  */
 export const GAME_TZ: Readonly<Record<string, TzMinutes>> = {
-  // ── 国服 / 简中（UTC+8）────────────────────────────────────────────
-  fgo: TZ_CN,
-  bandori: TZ_CN,
-  "ournotes-global": TZ_CN,
-  "uma-cn": TZ_CN,
-  "ba-cn": TZ_CN,
-  r1999: TZ_CN,
-  wuhuamixin: TZ_CN,
-  zspms: TZ_CN,
-  czn: TZ_CN,
-  kedr: TZ_CN,
-  genshin: TZ_CN,
-  hsr: TZ_CN,
-  zzz: TZ_CN,
-  bh3: TZ_CN,
+  // ── UTC+8（国服 / 简中 / 繁中） ──
   arknights: TZ_CN,
+  "ba-cn": TZ_CN,
+  bandori: TZ_CN,
+  bh2: TZ_CN,
+  bh3: TZ_CN,
+  bjhl: TZ_CN,
+  bnb: TZ_CN,
+  cytq: TZ_CN,
+  czn: TZ_CN,
+  ddlezj: TZ_CN,
   endfield: TZ_CN,
-  wuwa: TZ_CN,
-  p5x: TZ_CN,
-  nte: TZ_CN,
-  pjsk: TZ_CN,
+  fgo: TZ_CN,
+  gachaparty: TZ_CN,
+  genshin: TZ_CN,
   gf2: TZ_CN,
+  gwdz: TZ_CN,
+  hl: TZ_CN,
+  hlr: TZ_CN,
+  hna: TZ_CN,
+  hsr: TZ_CN,
+  kedr: TZ_CN,
+  nikki4: TZ_CN,
+  nte: TZ_CN,
+  "ournotes-global": TZ_CN,
+  p5x: TZ_CN,
+  "pcr-tw": TZ_CN,
+  pengpeng: TZ_CN,
+  pjsk: TZ_CN,
+  "pjsk-tc": TZ_CN,
+  planet: TZ_CN,
+  promilia: TZ_CN,
+  "promilia-global": TZ_CN,
+  r1999: TZ_CN,
+  reso: TZ_CN,
   stellasora: TZ_CN,
+  tof: TZ_CN,
+  "uma-cn": TZ_CN,
+  "uma-tw": TZ_CN,
+  wd: TZ_CN,
+  wqmt: TZ_CN,
+  wuhuamixin: TZ_CN,
+  wuwa: TZ_CN,
+  wxnn: TZ_CN,
+  yslz: TZ_CN,
+  yys: TZ_CN,
+  zspms: TZ_CN,
+  zzz: TZ_CN,
 
-  // ── 日服（UTC+9）──────────────────────────────────────────────────
-  ournotes: TZ_JP,
-  "uma-jp": TZ_JP,
+  // ── UTC+9（日服 / 韩服） ──
   "ba-jp": TZ_JP,
-  /** 嘟嘟脸恶作剧在 core 里写的是固定偏移 `+540`，等价于 UTC+9 */
-  ddlezj: TZ_JP,
+  browndust2: TZ_JP,
+  crashfever: TZ_JP,
+  deresute: TZ_JP,
+  "fgo-jp": TZ_JP,
+  gakumas: TZ_JP,
+  gbf: TZ_JP,
+  "hl-jp": TZ_JP,
+  kancolle: TZ_JP,
+  millisita: TZ_JP,
+  ournotes: TZ_JP,
+  "pcr-jp": TZ_JP,
+  "pjsk-kr": TZ_JP,
+  shanison: TZ_JP,
+  shinycolors: TZ_JP,
+  "uma-jp": TZ_JP,
+  "uma-kr": TZ_JP,
 
-  // ── 国际服 / UTC 源（UTC+0）──────────────────────────────────────
+  // ── UTC+0（国际服 / UTC 源） ──
   "ba-global": TZ_UTC,
-  "uma-global": TZ_UTC
+  "uma-global": TZ_UTC,
 };
 
 /** 取某款游戏的源站时区；未知游戏回落 `DEFAULT_TZ`。 */

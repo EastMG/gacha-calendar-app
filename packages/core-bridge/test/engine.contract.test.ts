@@ -32,10 +32,13 @@ describe("createAppEngine —— 引擎契约", () => {
     assert.equal(engine.schemaVersion, 1, "schemaVersion 应为 1");
   });
 
-  it("listGames() 返回 28 款游戏的元数据，字段齐全", async () => {
+  it("listGames() 与上游 SOURCES 一一对应，字段齐全", async () => {
     const { engine } = makeEngine();
     const games = await engine.listGames();
-    assert.equal(games.length, 28);
+    // 不写死款数：上游每次加游戏都会变。改为跟 SOURCES 对齐，避免升级时误报。
+    const sources = (engine.__test as { SOURCES?: unknown[] }).SOURCES ?? [];
+    assert.equal(games.length, sources.length, "listGames() 与 SOURCES 数量不一致");
+    assert.ok(games.length >= 50, `上游游戏数意外变少：${games.length}`);
 
     const genshin = games.find((g) => g.id === "genshin");
     assert.ok(genshin, "必须含原神");

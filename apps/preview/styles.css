@@ -229,6 +229,19 @@ body {
   border-color: color-mix(in srgb, var(--c-danger) 35%, transparent);
 }
 
+/* 数据过期提示：比普通错误条更醒目（这次事故里界面看起来一切正常，没人发现） */
+.stale-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.stale-tip strong {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
 /* ── 滚动区 ───────────────────────────────────────────── */
 .view {
   flex: 1;

@@ -27,6 +27,7 @@ import {
 } from "../../../packages/schedule/src/index.ts";
 import { ICONS, gameColor } from "./theme.ts";
 import { PLATFORM_ORDER, PLATFORMS, type Platform } from "./design.ts";
+import { staleDays } from "./freshness.ts";
 import { h, type Child } from "./ui.ts";
 
 export interface ViewContext {
@@ -526,6 +527,19 @@ export function renderTopbar(ctx: ViewContext, onRefresh: () => void): HTMLEleme
     h("span", { class: "updated" }, ctx.refreshedAt ? `更新于 ${formatRelative(ctx.refreshedAt, ctx.now)}` : "尚未更新")
   );
 
+  // 数据过期提示：2026-12 那次事故里，顶栏小字之外没有任何警告，界面看起来一切正常。
+  // 只在快照模式提示（开发模式的实时数据自己会刷）。
+  const stale = ctx.source === "snapshot" ? staleDays(ctx.refreshedAt, ctx.now) : 0;
+  const staleTip =
+    stale > 0
+      ? h(
+          "div",
+          { class: "banner-tip error stale-tip", role: "alert" },
+          h("strong", {}, `数据已 ${stale} 天未更新`),
+          h("span", {}, "定时抓取可能已暂停，当前显示的是最后一次成功抓取的结果。")
+        )
+      : null;
+
   return h(
     "header",
     { class: "topbar" },
@@ -537,6 +551,7 @@ export function renderTopbar(ctx: ViewContext, onRefresh: () => void): HTMLEleme
       refreshButton
     ),
     meta,
+    staleTip,
     ctx.error ? h("div", { class: "banner-tip error" }, ctx.error) : null
   );
 }
