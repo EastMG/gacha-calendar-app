@@ -27,7 +27,7 @@
   <tr>
     <td align="center"><img src="docs/screenshots/01-today.png" width="200" /><br /><sub><b>今天</b> · 三段聚合</sub></td>
     <td align="center"><img src="docs/screenshots/02-schedule.png" width="200" /><br /><sub><b>日程</b> · 按结束日</sub></td>
-    <td align="center"><img src="docs/screenshots/03-games.png" width="200" /><br /><sub><b>游戏</b> · 66 款状态</sub></td>
+    <td align="center"><img src="docs/screenshots/03-games.png" width="200" /><br /><sub><b>游戏</b> · 状态一览</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/05-expanded.png" width="200" /><br /><sub><b>点按展开</b> · 同刻结束的明细</sub></td>
@@ -36,7 +36,7 @@
   </tr>
 </table>
 
-以上均为浏览器预览实拍，数据是**真实抓取**的（2026-12-20，66 款游戏、215 个事件）。
+以上为浏览器预览实拍（截图为 2026-10-20 的 28 款数据）；2026-12-20 升级 core 0.15.4 后，线上为 66 款游戏、215 个事件。
 
 界面有一条与桌面端不同的核心规则：**按「游戏 + 同一结束时刻」归组**。
 实测同一款游戏常有 6–8 条活动在同一秒结束，逐条平铺会变成一堵重复的墙；
